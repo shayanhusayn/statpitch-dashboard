@@ -1,5 +1,7 @@
 # StatPitch Analytics Dashboard
 
+**[🎬 Watch the 3-Minute Video Demo Here](https://www.youtube.com/watch?v=OkpMyu5RnSE)**
+
 ## Overview
 StatPitch is a web application designed to track and visualize football league data. It features an ETL data pipeline, a normalized MySQL database, and a responsive frontend dashboard. 
 
