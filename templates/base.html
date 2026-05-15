@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StatPitch Analytics Dashboard{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        neon: {
+                            green: '#39ff14',
+                            blue: '#00f3ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <!-- Sticky Nav -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <svg class="h-8 w-8 text-neon-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span class="font-bold text-xl tracking-wider text-white">STAT<span
+                                class="text-neon-green">PITCH</span></span>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="/?league={{ request.args.get('league', 2021) }}"
+                                class="hover:text-neon-green transition-colors px-3 py-2 rounded-md text-sm font-medium {% if request.endpoint == 'index' %}text-neon-green{% else %}text-slate-300{% endif %}">Dashboard</a>
+                            <a href="/matches?league={{ request.args.get('league', 2021) }}"
+                                class="hover:text-neon-green transition-colors px-3 py-2 rounded-md text-sm font-medium {% if request.endpoint == 'matches' %}text-neon-green{% else %}text-slate-300{% endif %}">Match
+                                Hub</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- League Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white px-3 py-2 rounded-md border border-white/10 glass-panel">
+                        {% if current_league %}
+                        {{ current_league.name }}
+                        {% else %}
+                        Select League
+                        {% endif %}
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-slate-900 border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="py-1">
+                            {% for league in leagues %}
+                            <a href="{{ request.path }}?league={{ league.id }}"
+                                class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-neon-green transition-colors">
+                                {{ league.name }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer
+        class="mt-auto py-6 border-t border-white/10 text-center text-slate-500 text-sm glass-panel border-x-0 border-b-0">
+        <p>&copy; 2026 StatPitch Analytics. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
